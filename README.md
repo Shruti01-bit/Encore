@@ -321,11 +321,14 @@ The complete, unedited chat history of the session is in [`prompts/`](prompts/),
 
 ### What I reviewed, changed and verified
 
-> _To be completed by me (the candidate). Describe what you read, questioned or changed in the AI's output and what you verified yourself. Be specific: for example, which business rules you checked against the PDF, which endpoints you tried in Swagger, and anything you disagreed with._
+I carefully read the AI-generated code and checked whether I understood its logic, structure, and purpose.
+I modified the suggested code wherever needed to match the project requirements,improve readability,handle edge cases.I verified test cases manually and also using automation
 
 ### Reflection
 
-> _To be completed by me (the candidate). How did AI change your speed and approach, and where did it need correcting?_
+
+Using AI tools such as Claude helped me understand the project requirements, plan the application structure, and identify possible solutions during development.I used AI assistance for tasks such as generating initial code suggestions, writing test cases, debugging errors, and understanding technical concepts. However, I reviewed the generated code, tested its functionality, and made changes whenever necessary.One important learning from this experience was that AI-generated code should not be accepted blindly. I learned to verify suggestions, understand the logic behind the implementation, and ensure that the application follows the required business rules.
+Overall, AI acted as a development assistant rather than replacing my own understanding and decision-making. This project helped me improve my problem-solving, testing, debugging, and full-stack development skills.
 
 Things to keep in mind about the AI's part:
 - **The code was written in one session and committed afterwards.** The tests were written alongside the code and run repeatedly. They were not committed separately as red/green steps, because the assistant was asked not to make commits.
