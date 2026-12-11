@@ -118,6 +118,19 @@ class TestBookTickets:
         assert Decimal(mine["unit_price"]) == Decimal("40.00")
         assert Decimal(mine["total_price"]) == Decimal("80.00")
 
+    def test_more_than_ten_tickets_in_one_booking_is_rejected(self, client, db, user_headers, make_event):
+        event = make_event(available_seats=50)
+
+        response = book(client, user_headers, event.id, 11)
+
+        assert response.status_code == 400
+        assert response.json()["detail"] == "You can book at most 10 tickets at a time"
+        assert seats_of(db, event.id) == 50
+
+    def test_exactly_ten_tickets_is_allowed(self, client, user_headers, make_event):
+        event = make_event(available_seats=50)
+        assert book(client, user_headers, event.id, 10).status_code == 201
+
 
 class TestMyBookings:
     def test_lists_only_my_bookings_newest_first(
